@@ -704,22 +704,30 @@
       width: auto;
     }
 
-     /* Stack cleanly on smaller screens */
-    @media (max-width: 899px) {
+        /* Phones & tablets: Skinner box on top, both notes below it */
+    @media (max-width: 1024px) {
       .chamber-wrap.has-notes {
         flex-direction: column;
         align-items: stretch;
       }
       .chamber-wrap.has-notes #skinner-svg {
+        order: 1;
         flex: none;
         width: 100%;
+        aspect-ratio: 640 / 420;
         height: auto;
         max-width: 100%;
       }
-      .chamber-wrap.has-notes .margin-note {
+      .chamber-wrap.has-notes #chamber-note-left {
+        order: 2;
+        width: 100%;
+      }
+      .chamber-wrap.has-notes #chamber-note-right {
+        order: 3;
         width: 100%;
       }
     }
+
 
 
     @media (max-width: 560px) {
