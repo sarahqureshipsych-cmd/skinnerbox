@@ -704,26 +704,29 @@
       width: auto;
     }
 
-        /* Phones & tablets: Skinner box on top, both notes below it */
+           /* Phones & tablets: Grid layout so the Skinner box never collapses */
     @media (max-width: 1024px) {
       .chamber-wrap.has-notes {
-        flex-direction: column;
-        align-items: stretch;
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 16px;
+        align-items: start;
       }
       .chamber-wrap.has-notes #skinner-svg {
-        order: 1;
-        flex: none;
+        grid-row: 1;
+        display: block;
         width: 100%;
-        aspect-ratio: 640 / 420;
-        height: auto;
         max-width: 100%;
+        height: auto;
+        min-height: 210px;
+        aspect-ratio: 640 / 420;
       }
       .chamber-wrap.has-notes #chamber-note-left {
-        order: 2;
+        grid-row: 2;
         width: 100%;
       }
       .chamber-wrap.has-notes #chamber-note-right {
-        order: 3;
+        grid-row: 3;
         width: 100%;
       }
     }
