@@ -25,14 +25,6 @@ An interactive, browser-based **Skinner Box (Operant Conditioning Chamber)** des
 * **Session Metrics:** Calculates total session time, total responses, pellets delivered, and average response rate (`total responses / total session time in seconds * 60`).
 * **Session Controls:** Ends and freezes the record automatically upon delivery of the 5th pellet, with options to **Restart** (refill pellets and clear the record) or **End Session** early.
 
-## How to Run Locally or Host on GitHub Pages
-
-This project is built as a single, self-contained `index.html` file with zero external dependencies.
-
-1. Download or clone this repository.
-2. Open `index.html` directly in any modern desktop or mobile web browser.
-3. To host on **GitHub Pages**, go to **Settings > Pages**, select the `main` branch and `/ (root)` folder, and click **Save**.
-
 ## Educational Use
 
 Designed for introductory psychology, learning theory, and experimental psychology classrooms to demonstrate:
