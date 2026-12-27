@@ -704,16 +704,23 @@
       width: auto;
     }
 
-    /* Stack cleanly on smaller screens */
+     /* Stack cleanly on smaller screens */
     @media (max-width: 899px) {
       .chamber-wrap.has-notes {
         flex-direction: column;
         align-items: stretch;
       }
+      .chamber-wrap.has-notes #skinner-svg {
+        flex: none;
+        width: 100%;
+        height: auto;
+        max-width: 100%;
+      }
       .chamber-wrap.has-notes .margin-note {
         width: 100%;
       }
     }
+
 
     @media (max-width: 560px) {
       .step2-notes {
