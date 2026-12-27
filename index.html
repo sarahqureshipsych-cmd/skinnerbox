@@ -652,6 +652,144 @@
     .hidden {
       display: none !important;
     }
+    /* Textbook-style Margin Notes (Steps 1, 2, 3) */
+    .chamber-wrap.has-notes {
+      gap: 18px;
+      align-items: center;
+      justify-content: space-between;
+      padding: 16px 20px;
+    }
+
+    .chamber-wrap.has-notes #skinner-svg {
+      flex: 1 1 0;
+      min-width: 0;
+      max-width: 540px;
+    }
+
+    .margin-note {
+      font-family: Georgia, "Times New Roman", Times, serif;
+      font-size: 12.5px;
+      line-height: 1.5;
+      color: #1e293b;
+      text-align: left;
+      width: 215px;
+      flex-shrink: 0;
+    }
+
+    .margin-note .note-entry {
+      margin-bottom: 12px;
+    }
+
+    .margin-note .note-entry:last-child {
+      margin-bottom: 0;
+    }
+
+    .margin-note .note-term {
+      display: block;
+      font-weight: 700;
+      font-size: 13.5px;
+      color: #0f172a;
+      margin-bottom: 2px;
+    }
+
+    /* Step 2 Notes (Below the main card) */
+    .step2-notes {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 28px;
+      padding: 12px 18px 8px;
+    }
+
+    .step2-notes .margin-note {
+      width: auto;
+    }
+
+    /* Stack cleanly on smaller screens */
+    @media (max-width: 899px) {
+      .chamber-wrap.has-notes {
+        flex-direction: column;
+        align-items: stretch;
+      }
+      .chamber-wrap.has-notes .margin-note {
+        width: 100%;
+      }
+    }
+
+    @media (max-width: 560px) {
+      .step2-notes {
+        grid-template-columns: 1fr;
+        gap: 16px;
+      }
+    }
+    /* Textbook-style Margin Notes (Steps 1, 2, 3) */
+    .chamber-wrap.has-notes {
+      gap: 18px;
+      align-items: center;
+      justify-content: space-between;
+      padding: 16px 20px;
+    }
+
+    .chamber-wrap.has-notes #skinner-svg {
+      flex: 1 1 0;
+      min-width: 0;
+      max-width: 540px;
+    }
+
+    .margin-note {
+      font-family: Georgia, "Times New Roman", Times, serif;
+      font-size: 12.5px;
+      line-height: 1.5;
+      color: #1e293b;
+      text-align: left;
+      width: 215px;
+      flex-shrink: 0;
+    }
+
+    .margin-note .note-entry {
+      margin-bottom: 12px;
+    }
+
+    .margin-note .note-entry:last-child {
+      margin-bottom: 0;
+    }
+
+    .margin-note .note-term {
+      display: block;
+      font-weight: 700;
+      font-size: 13.5px;
+      color: #0f172a;
+      margin-bottom: 2px;
+    }
+
+    /* Step 2 Notes (Below the main card) */
+    .step2-notes {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 28px;
+      padding: 12px 18px 8px;
+    }
+
+    .step2-notes .margin-note {
+      width: auto;
+    }
+
+    /* Stack cleanly on smaller screens */
+    @media (max-width: 899px) {
+      .chamber-wrap.has-notes {
+        flex-direction: column;
+        align-items: stretch;
+      }
+      .chamber-wrap.has-notes .margin-note {
+        width: 100%;
+      }
+    }
+
+    @media (max-width: 560px) {
+      .step2-notes {
+        grid-template-columns: 1fr;
+        gap: 16px;
+      }
+    }
 
     /* Persistent Footer */
     .site-footer {
@@ -736,8 +874,12 @@
 
       <!-- Stage: Skinner Box + Side Panel (Live Recorder in Step 5, Completed Record in Step 6) -->
       <div id="stage-layout" class="stage-layout">
-        <div id="chamber-wrap" class="chamber-wrap">
+                        <div id="chamber-wrap" class="chamber-wrap">
+          <!-- Left Margin Note (Steps 1 & 3) -->
+          <aside id="chamber-note-left" class="margin-note hidden"></aside>
+
           <svg id="skinner-svg" viewBox="0 0 640 420" role="img" aria-label="2.5D Transparent Skinner Box">
+
             <defs>
               <linearGradient id="woodLight" x1="0" y1="0" x2="1" y2="1">
                 <stop offset="0%" stop-color="#d8b282" />
@@ -924,10 +1066,15 @@
               <text x="478" y="403">Electrified grid</text>
             </g>
 
-            <!-- Transparent Chamber Hit Area (Active in Steps 4 & 5) -->
+                                   <!-- Transparent Chamber Hit Area (Active in Steps 4 & 5) -->
             <rect id="chamber-hit-area" x="114" y="56" width="412" height="296" fill="transparent" style="display: none;" />
           </svg>
+
+          <!-- Right Margin Note (Steps 1 & 3) -->
+          <aside id="chamber-note-right" class="margin-note hidden"></aside>
         </div>
+
+
 
         <!-- Step 5: Live Cumulative Recorder Panel -->
         <aside id="live-recorder-panel" class="recorder-panel hidden">
@@ -1052,10 +1199,35 @@
         <button type="button" id="next-btn" class="btn-primary">Next &rarr;</button>
         <button type="button" id="restart-btn" class="btn-primary hidden">Restart Simulation</button>
       </div>
-    </main>
+          </main>
+
+    <!-- Step 2: Textbook Margin Notes below the card -->
+    <section id="step2-notes" class="step2-notes hidden" aria-label="Subject Notes">
+      <div class="margin-note">
+        <div class="note-entry">
+          <span class="note-term">Did you know?</span>
+          B.F. Skinner trained rats to press levers and pigeons to peck keys inside the Skinner box. Which one will you be?
+        </div>
+      </div>
+
+      <div class="margin-note">
+        <div class="note-entry">
+          <span class="note-term">Reinforcement (pellet)</span>
+          A consequence that makes a behaviour more likely to be repeated.
+        </div>
+        <div class="note-entry">
+          <span class="note-term">Punishment (shock)</span>
+          A consequence that makes a behaviour less likely to be repeated.
+        </div>
+      </div>
+    </section>
   </div>
 
   <!-- Persistent Footer across all 6 steps -->
+
+
+  <!-- Persistent Footer across all 6 steps -->
+
   <footer class="site-footer">
     All rights reserved.  Sarah Qureshi © 2026
   </footer>
@@ -1152,9 +1324,13 @@
         step2Selection: document.getElementById("step2-selection"),
         choosePigeonBtn: document.getElementById("choose-pigeon-btn"),
         chooseRatBtn: document.getElementById("choose-rat-btn"),
-        stageLayout: document.getElementById("stage-layout"),
+        stageLayout: document.getElementById("stage-layout"),        
         chamberWrap: document.getElementById("chamber-wrap"),
+        chamberNoteLeft: document.getElementById("chamber-note-left"),
+        chamberNoteRight: document.getElementById("chamber-note-right"),
+        step2Notes: document.getElementById("step2-notes"),
         svg: document.getElementById("skinner-svg"),
+
         chamberHitArea: document.getElementById("chamber-hit-area"),
         redLightBulb: document.getElementById("red-light-bulb"),
         greenLightBulb: document.getElementById("green-light-bulb"),
@@ -1794,8 +1970,48 @@
         el.nextBtn.disabled = false;
       }
 
+            const CHAMBER_NOTES = {
+        1: {
+          left:
+            '<div class="note-entry">' +
+            '<span class="note-term">Operant Conditioning</span>' +
+            'Learning in which consequences change how likely a behaviour is to be repeated. Thorndike\u2019s Law of Effect laid its foundation.' +
+            '</div>',
+          right:
+            '<div class="note-entry">' +
+            '<span class="note-term">Skinner Box</span>' +
+            'A controlled chamber, developed by B.F. Skinner, that records an animal\u2019s responses and delivers consequences.' +
+            '</div>'
+        },
+        3: {
+          left:
+            '<div class="note-entry">' +
+            '<span class="note-term">FR 1 (Continuous Reinforcement)</span>' +
+            'A pellet follows every response. Behaviour is learned quickly but extinguishes quickly once reinforcement stops.' +
+            '</div>' +
+            '<div class="note-entry">' +
+            '<span class="note-term">FR 5 (Fixed Ratio)</span>' +
+            'A pellet follows every 5th response. It typically produces a high response rate, with a brief pause after each pellet.' +
+            '</div>' +
+            '<div class="note-entry">' +
+            '<span class="note-term">VR 5 (Variable Ratio)</span>' +
+            'A pellet follows an unpredictable number of responses, averaging 5. It typically produces a high, steady rate with strong resistance to extinction.' +
+            '</div>',
+          right:
+            '<div class="note-entry">' +
+            '<span class="note-term">FI 10s (Fixed Interval)</span>' +
+            'A pellet follows the first response made at least 10 seconds after the previous pellet. It typically produces a scalloped pattern: a pause, then faster responding.' +
+            '</div>' +
+            '<div class="note-entry">' +
+            '<span class="note-term">VI 10s (Variable Interval)</span>' +
+            'A pellet follows the first response after an unpredictable interval, averaging 10 seconds. It typically produces a moderate, steady rate.' +
+            '</div>'
+        }
+      };
+
       function renderStep() {
         renderStepper();
+
         hideFeedback();
         stopLiveRecorder();
         setRedLight(false);
@@ -1806,7 +2022,7 @@
         el.pelletCountText.textContent = state.pellets + " / 5";
         el.nextBtn.innerHTML = "Next &rarr;";
 
-        // Reset section visibility
+                // Reset section visibility
         el.step2Selection.classList.add("hidden");
         el.stageLayout.classList.remove("hidden", "two-col");
         el.liveRecorderPanel.classList.add("hidden");
@@ -1817,6 +2033,10 @@
         el.restartBtn.classList.add("hidden");
         el.nextBtn.classList.remove("hidden");
         el.nextBtn.disabled = false;
+        el.chamberWrap.classList.remove("has-notes");
+        el.chamberNoteLeft.classList.add("hidden");
+        el.chamberNoteRight.classList.add("hidden");
+        el.step2Notes.classList.add("hidden");
 
         el.chamberHitArea.style.display = "none";
         el.chamberHitArea.classList.remove("chamber-clickable");
@@ -1830,11 +2050,17 @@
           el.layerLever.style.opacity = "0";
           el.layerDispenserInt.style.display = "none";
           el.layerDispenserExt.style.display = "none";
+          el.chamberWrap.classList.add("has-notes");
+          el.chamberNoteLeft.innerHTML = CHAMBER_NOTES[1].left;
+          el.chamberNoteRight.innerHTML = CHAMBER_NOTES[1].right;
+          el.chamberNoteLeft.classList.remove("hidden");
+          el.chamberNoteRight.classList.remove("hidden");
         } else if (state.step === 2) {
           el.stepTitle.textContent = "Choose Your Subject";
           el.stepInstruction.textContent = "Select whether you want to experience the chamber as a pigeon or a rat.";
           el.stageLayout.classList.add("hidden");
           el.step2Selection.classList.remove("hidden");
+          el.step2Notes.classList.remove("hidden");
           el.nextBtn.disabled = !state.animal;
         } else if (state.step === 3) {
           const name = state.animal === "pigeon" ? "pigeon" : "rat";
@@ -1846,8 +2072,13 @@
           el.layerDispenserExt.style.display = "none";
           showSelectedAnimal();
           moveAnimal(300, 278);
+          el.chamberWrap.classList.add("has-notes");
+          el.chamberNoteLeft.innerHTML = CHAMBER_NOTES[3].left;
+          el.chamberNoteRight.innerHTML = CHAMBER_NOTES[3].right;
+          el.chamberNoteLeft.classList.remove("hidden");
+          el.chamberNoteRight.classList.remove("hidden");
         } else if (state.step === 4) {
-          el.stepTitle.textContent = "Exploration Phase";
+el.stepTitle.textContent = "Exploration Phase";
           el.stepInstruction.textContent = "In order to win, collect five pellets.";
           el.pelletCounterBox.classList.remove("hidden");
           el.controlsTip.classList.remove("hidden");
