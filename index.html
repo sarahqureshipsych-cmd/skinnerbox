@@ -498,6 +498,33 @@
       color: #ffffff;
     }
 
+    .schedule-custom-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-top: 8px;
+      padding: 6px 10px;
+      background: #ffffff;
+      border: 1px solid var(--border-soft);
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    .schedule-custom-row input[type="number"] {
+      width: 68px;
+      padding: 4px 8px;
+      border: 1px solid var(--border-soft);
+      border-radius: 6px;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--text-main);
+      background: var(--bg-soft);
+      text-align: center;
+    }
+
     .rec-controls-row {
       display: flex;
       gap: 8px;
@@ -584,6 +611,19 @@
       color: var(--text-main);
     }
 
+    .reflection-note {
+      background: #f8fafc;
+      border: 1px solid var(--border-soft);
+      border-radius: 10px;
+      padding: 9px 12px;
+      margin-top: 8px;
+      font-size: 11.5px;
+      line-height: 1.45;
+      color: var(--text-muted);
+      font-weight: 700;
+      font-style: normal;
+    }
+
     .controls-tip {
       margin: 0;
       font-size: 12.5px;
@@ -622,6 +662,12 @@
       justify-content: flex-end;
       gap: 10px;
       padding-top: 4px;
+    }
+
+    .action-bar #back-btn {
+      padding: 12px 18px;
+      font-size: 15px;
+      border-radius: 12px;
     }
 
     .btn-primary {
@@ -809,6 +855,57 @@
       }
     }
 
+    /* Step 4 Side Labels */
+    .chamber-wrap.has-step4-labels {
+      gap: 18px;
+      align-items: center;
+      justify-content: space-between;
+      padding: 16px 20px;
+    }
+
+    .chamber-wrap.has-step4-labels #skinner-svg {
+      flex: 1 1 0;
+      min-width: 0;
+      max-width: 540px;
+    }
+
+    .step4-side-label {
+      margin: 0;
+      font-size: 12.5px;
+      color: var(--text-light);
+      text-align: center;
+      width: 190px;
+      flex-shrink: 0;
+      pointer-events: none;
+      user-select: none;
+    }
+
+    @media (max-width: 1024px) {
+      .chamber-wrap.has-step4-labels {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 12px;
+        align-items: start;
+      }
+      .chamber-wrap.has-step4-labels #skinner-svg {
+        grid-row: 1;
+        display: block;
+        width: 100%;
+        max-width: 100%;
+        height: auto;
+        min-height: 210px;
+        aspect-ratio: 640 / 420;
+      }
+      .chamber-wrap.has-step4-labels #step4-label-left {
+        grid-row: 2;
+        width: 100%;
+      }
+      .chamber-wrap.has-step4-labels #step4-label-right {
+        grid-row: 3;
+        width: 100%;
+      }
+    }
+
     /* Persistent Footer */
     .site-footer {
       width: 100%;
@@ -895,6 +992,9 @@
                         <div id="chamber-wrap" class="chamber-wrap">
           <!-- Left Margin Note (Steps 1 & 3) -->
           <aside id="chamber-note-left" class="margin-note hidden"></aside>
+
+          <!-- Step 4 Left Side Label -->
+          <p id="step4-label-left" class="step4-side-label hidden">Click all around inside the cage.</p>
 
           <svg id="skinner-svg" viewBox="0 0 640 420" role="img" aria-label="2.5D Transparent Skinner Box">
 
@@ -1088,6 +1188,9 @@
             <rect id="chamber-hit-area" x="114" y="56" width="412" height="296" fill="transparent" style="display: none;" />
           </svg>
 
+          <!-- Step 4 Right Side Label -->
+          <p id="step4-label-right" class="step4-side-label hidden">Somewhere is a lever that will give your animal a treat. Look for it!</p>
+
           <!-- Right Margin Note (Steps 1 & 3) -->
           <aside id="chamber-note-right" class="margin-note hidden"></aside>
         </div>
@@ -1104,6 +1207,9 @@
               </div>
               <span id="live-rec-status" class="status-pill live">LIVE</span>
             </div>
+            <div class="reflection-note">
+              Try varying how quickly you respond. Does it change depending on the delivery of reward? Note the shapes of the graph and see how it changes for different schedules of reinforcement.
+            </div>
             <div id="live-schedule-badge" class="schedule-badge">FR 1 (continuous reinforcement)</div>
 
             <div id="schedule-tabs" class="schedule-tabs" role="tablist" aria-label="Reinforcement Schedule">
@@ -1112,6 +1218,11 @@
               <button type="button" class="schedule-tab" data-schedule="VR5">VR 5</button>
               <button type="button" class="schedule-tab" data-schedule="FI10">FI 10s</button>
               <button type="button" class="schedule-tab" data-schedule="VI10">VI 10s</button>
+            </div>
+
+            <div id="schedule-custom-row" class="schedule-custom-row hidden">
+              <label id="schedule-custom-label" for="schedule-custom-input">Responses per pellet</label>
+              <input type="number" id="schedule-custom-input" min="2" max="5" step="1" value="5" />
             </div>
 
             <div class="rec-controls-row">
@@ -1214,6 +1325,7 @@
 
       <!-- Bottom Navigation Buttons -->
       <div class="action-bar">
+        <button type="button" id="back-btn" class="btn-ghost hidden">&larr; Back</button>
         <button type="button" id="next-btn" class="btn-primary">Next &rarr;</button>
         <button type="button" id="restart-btn" class="btn-primary hidden">Restart Simulation</button>
       </div>
@@ -1266,37 +1378,12 @@
         { num: 6, label: "Reveal" }
       ];
 
-      const SCHEDULES = {
-        FR1: {
-          code: "FR1",
-          label: "FR 1 (continuous reinforcement)",
-          explain:
-            "<strong>FR 1 (Continuous Reinforcement):</strong> Every lever press delivers a pellet. Typically produces rapid acquisition of the response with steady responding until satiation."
-        },
-        FR5: {
-          code: "FR5",
-          label: "FR 5 (fixed ratio 5)",
-          explain:
-            "<strong>FR 5 (Fixed Ratio 5):</strong> Every 5th lever press delivers a pellet. Typically produces a high, steady response rate with brief post-reinforcement pauses."
-        },
-        VR5: {
-          code: "VR5",
-          label: "VR 5 (variable ratio 5)",
-          explain:
-            "<strong>VR 5 (Variable Ratio 5):</strong> Reinforcement occurs after an unpredictable number of presses averaging 5. Typically produces a high, steady response rate with minimal pausing."
-        },
-        FI10: {
-          code: "FI10",
-          label: "FI 10s (fixed interval 10s)",
-          explain:
-            "<strong>FI 10s (Fixed Interval 10s):</strong> The first press after 10 seconds delivers a pellet. Typically produces a scalloped pattern with a pause after reinforcement followed by accelerating responding."
-        },
-        VI10: {
-          code: "VI10",
-          label: "VI 10s (variable interval 10s)",
-          explain:
-            "<strong>VI 10s (Variable Interval 10s):</strong> The first press after an unpredictable interval averaging 10 seconds delivers a pellet. Typically produces a moderate, steady response rate with few pauses."
-        }
+      const SCHEDULE_CONFIG = {
+        FR1: { customizable: false },
+        FR5: { customizable: true, label: "Responses per pellet", min: 2, max: 5, defaultVal: 5 },
+        VR5: { customizable: true, label: "Avg. responses per pellet", min: 2, max: 5, defaultVal: 5 },
+        FI10: { customizable: true, label: "Interval (seconds)", min: 1, max: 60, defaultVal: 10 },
+        VI10: { customizable: true, label: "Avg. interval (seconds)", min: 1, max: 60, defaultVal: 10 }
       };
 
       const state = {
@@ -1309,6 +1396,12 @@
         activeTimers: [],
         recorder: {
           schedule: "FR1",
+          customValues: {
+            FR5: 5,
+            VR5: 5,
+            FI10: 10,
+            VI10: 10
+          },
           sessionStartMs: null,
           sessionEndMs: null,
           sessionEnded: false,
@@ -1346,6 +1439,8 @@
         chamberWrap: document.getElementById("chamber-wrap"),
         chamberNoteLeft: document.getElementById("chamber-note-left"),
         chamberNoteRight: document.getElementById("chamber-note-right"),
+        step4LabelLeft: document.getElementById("step4-label-left"),
+        step4LabelRight: document.getElementById("step4-label-right"),
         step2Notes: document.getElementById("step2-notes"),
         svg: document.getElementById("skinner-svg"),
 
@@ -1371,6 +1466,9 @@
         liveScheduleBadge: document.getElementById("live-schedule-badge"),
         liveScheduleExplain: document.getElementById("live-schedule-explain"),
         scheduleTabs: document.getElementById("schedule-tabs"),
+        scheduleCustomRow: document.getElementById("schedule-custom-row"),
+        scheduleCustomLabel: document.getElementById("schedule-custom-label"),
+        scheduleCustomInput: document.getElementById("schedule-custom-input"),
         recRestartBtn: document.getElementById("rec-restart-btn"),
         recEndBtn: document.getElementById("rec-end-btn"),
         liveElapsedText: document.getElementById("live-elapsed-text"),
@@ -1388,6 +1486,7 @@
         metricPellets: document.getElementById("metric-pellets"),
         metricRate: document.getElementById("metric-rate"),
         step6Summary: document.getElementById("step6-summary"),
+        backBtn: document.getElementById("back-btn"),
         nextBtn: document.getElementById("next-btn"),
         restartBtn: document.getElementById("restart-btn")
       };
@@ -1484,6 +1583,70 @@
       // =====================================================================
       // 4. SCHEDULE LOGIC & CUMULATIVE RECORDER ENGINE
       // =====================================================================
+      function getScheduleMeta(scheduleKey) {
+        const vals = state.recorder.customValues;
+        if (scheduleKey === "FR5") {
+          const n = vals.FR5;
+          const ord = n === 2 ? "2nd" : n === 3 ? "3rd" : n + "th";
+          return {
+            code: "FR5",
+            tabLabel: "FR " + n,
+            label: "FR " + n + " (fixed ratio " + n + ")",
+            explain:
+              "<strong>FR " + n + " (Fixed Ratio " + n + "):</strong> Every " + ord + " lever press delivers a pellet. Typically produces a high, steady response rate with brief post-reinforcement pauses."
+          };
+        }
+        if (scheduleKey === "VR5") {
+          const n = vals.VR5;
+          return {
+            code: "VR5",
+            tabLabel: "VR " + n,
+            label: "VR " + n + " (variable ratio " + n + ")",
+            explain:
+              "<strong>VR " + n + " (Variable Ratio " + n + "):</strong> Reinforcement occurs after an unpredictable number of presses averaging " + n + ". Typically produces a high, steady response rate with minimal pausing."
+          };
+        }
+        if (scheduleKey === "FI10") {
+          const s = vals.FI10;
+          const unit = s === 1 ? "second" : "seconds";
+          return {
+            code: "FI10",
+            tabLabel: "FI " + s + "s",
+            label: "FI " + s + "s (fixed interval " + s + "s)",
+            explain:
+              "<strong>FI " + s + "s (Fixed Interval " + s + "s):</strong> The first press after " + s + " " + unit + " delivers a pellet. Typically produces a scalloped pattern with a pause after reinforcement followed by accelerating responding."
+          };
+        }
+        if (scheduleKey === "VI10") {
+          const s = vals.VI10;
+          const unit = s === 1 ? "second" : "seconds";
+          return {
+            code: "VI10",
+            tabLabel: "VI " + s + "s",
+            label: "VI " + s + "s (variable interval " + s + "s)",
+            explain:
+              "<strong>VI " + s + "s (Variable Interval " + s + "s):</strong> The first press after an unpredictable interval averaging " + s + " " + unit + " delivers a pellet. Typically produces a moderate, steady response rate with few pauses."
+          };
+        }
+        return {
+          code: "FR1",
+          tabLabel: "FR 1",
+          label: "FR 1 (continuous reinforcement)",
+          explain:
+            "<strong>FR 1 (Continuous Reinforcement):</strong> Every lever press delivers a pellet. Typically produces rapid acquisition of the response with steady responding until satiation."
+        };
+      }
+
+      function buildVariableValues(avg) {
+        if (avg <= 1) return [1, 1, 1, 1, 1];
+        const spread = Math.min(avg - 1, Math.max(1, Math.round(avg * 0.5)));
+        const values = [];
+        for (let v = avg - spread; v <= avg + spread; v++) {
+          values.push(v);
+        }
+        return values;
+      }
+
       function nextFromBag(bag, sourceValues) {
         if (bag.length === 0) {
           const copy = sourceValues.slice();
@@ -1507,7 +1670,8 @@
       }
 
       function updateScheduleUI() {
-        const meta = SCHEDULES[state.recorder.schedule] || SCHEDULES.FR1;
+        const sched = state.recorder.schedule;
+        const meta = getScheduleMeta(sched);
         el.liveScheduleBadge.textContent = meta.label;
         el.reviewScheduleBadge.textContent = meta.label;
         el.liveScheduleExplain.innerHTML = meta.explain;
@@ -1515,8 +1679,21 @@
 
         const tabs = el.scheduleTabs.querySelectorAll(".schedule-tab");
         tabs.forEach(function (btn) {
-          btn.classList.toggle("active", btn.getAttribute("data-schedule") === state.recorder.schedule);
+          const key = btn.getAttribute("data-schedule");
+          btn.textContent = getScheduleMeta(key).tabLabel;
+          btn.classList.toggle("active", key === sched);
         });
+
+        const cfg = SCHEDULE_CONFIG[sched];
+        if (cfg && cfg.customizable) {
+          el.scheduleCustomRow.classList.remove("hidden");
+          el.scheduleCustomLabel.textContent = cfg.label;
+          el.scheduleCustomInput.min = String(cfg.min);
+          el.scheduleCustomInput.max = String(cfg.max);
+          el.scheduleCustomInput.value = String(state.recorder.customValues[sched]);
+        } else {
+          el.scheduleCustomRow.classList.add("hidden");
+        }
       }
 
       function initScheduleSession(scheduleKey) {
@@ -1536,15 +1713,15 @@
         if (rec.schedule === "FR1") {
           rec.targetRatio = 1;
         } else if (rec.schedule === "FR5") {
-          rec.targetRatio = 5;
+          rec.targetRatio = rec.customValues.FR5;
         } else if (rec.schedule === "VR5") {
           rec.vrBag = [];
-          rec.targetRatio = nextFromBag(rec.vrBag, [2, 3, 4, 5, 6, 7, 8]);
+          rec.targetRatio = nextFromBag(rec.vrBag, buildVariableValues(rec.customValues.VR5));
         } else if (rec.schedule === "FI10") {
-          rec.targetIntervalSec = 10;
+          rec.targetIntervalSec = rec.customValues.FI10;
         } else if (rec.schedule === "VI10") {
           rec.viBag = [];
-          rec.targetIntervalSec = nextFromBag(rec.viBag, [5, 7, 9, 10, 11, 13, 15]);
+          rec.targetIntervalSec = nextFromBag(rec.viBag, buildVariableValues(rec.customValues.VI10));
         }
 
         updateScheduleUI();
@@ -1559,7 +1736,7 @@
           return true;
         }
         if (rec.schedule === "FR5") {
-          if (rec.pressesSincePellet >= 5) {
+          if (rec.pressesSincePellet >= rec.targetRatio) {
             rec.pressesSincePellet = 0;
             return true;
           }
@@ -1568,14 +1745,14 @@
         if (rec.schedule === "VR5") {
           if (rec.pressesSincePellet >= rec.targetRatio) {
             rec.pressesSincePellet = 0;
-            rec.targetRatio = nextFromBag(rec.vrBag, [2, 3, 4, 5, 6, 7, 8]);
+            rec.targetRatio = nextFromBag(rec.vrBag, buildVariableValues(rec.customValues.VR5));
             return true;
           }
           return false;
         }
         if (rec.schedule === "FI10") {
           const elapsed = (nowMs - rec.intervalStartMs) / 1000;
-          if (elapsed >= 10.0) {
+          if (elapsed >= rec.targetIntervalSec) {
             rec.intervalStartMs = nowMs;
             rec.pressesSincePellet = 0;
             return true;
@@ -1587,7 +1764,7 @@
           if (elapsed >= rec.targetIntervalSec) {
             rec.intervalStartMs = nowMs;
             rec.pressesSincePellet = 0;
-            rec.targetIntervalSec = nextFromBag(rec.viBag, [5, 7, 9, 10, 11, 13, 15]);
+            rec.targetIntervalSec = nextFromBag(rec.viBag, buildVariableValues(rec.customValues.VI10));
             return true;
           }
           return false;
@@ -2008,21 +2185,21 @@
             'A pellet follows every response. Behaviour is learned quickly but extinguishes quickly once reinforcement stops.' +
             '</div>' +
             '<div class="note-entry">' +
-            '<span class="note-term">FR 5 (Fixed Ratio)</span>' +
-            'A pellet follows every 5th response. It typically produces a high response rate, with a brief pause after each pellet.' +
+            '<span class="note-term">FR (Fixed Ratio)</span>' +
+            'A pellet follows a fixed number of responses, which you can set from 2 to 5 (default: 5). It typically produces a high response rate, with a brief pause after each pellet.' +
             '</div>' +
             '<div class="note-entry">' +
-            '<span class="note-term">VR 5 (Variable Ratio)</span>' +
-            'A pellet follows an unpredictable number of responses, averaging 5. It typically produces a high, steady rate with strong resistance to extinction.' +
+            '<span class="note-term">VR (Variable Ratio)</span>' +
+            'A pellet follows an unpredictable number of responses. You can set the average from 2 to 5 (default: 5). It typically produces a high, steady rate with strong resistance to extinction.' +
             '</div>',
           right:
             '<div class="note-entry">' +
-            '<span class="note-term">FI 10s (Fixed Interval)</span>' +
-            'A pellet follows the first response made at least 10 seconds after the previous pellet. It typically produces a scalloped pattern: a pause, then faster responding.' +
+            '<span class="note-term">FI (Fixed Interval)</span>' +
+            'A pellet follows the first response made after a fixed time has passed since the previous pellet. You can set this interval from 1 to 60 seconds (default: 10). It typically produces a scalloped pattern: a pause, then faster responding as the interval ends.' +
             '</div>' +
             '<div class="note-entry">' +
-            '<span class="note-term">VI 10s (Variable Interval)</span>' +
-            'A pellet follows the first response after an unpredictable interval, averaging 10 seconds. It typically produces a moderate, steady rate.' +
+            '<span class="note-term">VI (Variable Interval)</span>' +
+            'A pellet follows the first response made after an unpredictable time has passed since the previous pellet. You can set the average from 1 to 60 seconds (default: 10). It typically produces a moderate, steady rate.' +
             '</div>'
         }
       };
@@ -2049,11 +2226,14 @@
         el.pelletCounterBox.classList.add("hidden");
         el.controlsTip.classList.add("hidden");
         el.restartBtn.classList.add("hidden");
+        el.backBtn.classList.toggle("hidden", state.step === 1);
         el.nextBtn.classList.remove("hidden");
         el.nextBtn.disabled = false;
-        el.chamberWrap.classList.remove("has-notes");
+        el.chamberWrap.classList.remove("has-notes", "has-step4-labels");
         el.chamberNoteLeft.classList.add("hidden");
         el.chamberNoteRight.classList.add("hidden");
+        el.step4LabelLeft.classList.add("hidden");
+        el.step4LabelRight.classList.add("hidden");
         el.step2Notes.classList.add("hidden");
 
         el.chamberHitArea.style.display = "none";
@@ -2096,14 +2276,18 @@
           el.chamberNoteLeft.classList.remove("hidden");
           el.chamberNoteRight.classList.remove("hidden");
         } else if (state.step === 4) {
-el.stepTitle.textContent = "Exploration Phase";
-          el.stepInstruction.textContent = "In order to win, collect five pellets.";
+          el.stepTitle.textContent = "Exploration Phase";
+          el.stepInstruction.textContent =
+            "Click or tap all around the chamber to explore. Somewhere inside is a hidden lever that will give your animal a treat (food pellet)—find it to collect your first pellet!";
           el.pelletCounterBox.classList.remove("hidden");
           el.controlsTip.classList.remove("hidden");
           el.layerLever.style.opacity = "0";
           el.layerDispenserInt.style.display = state.dispenserRevealed ? "block" : "none";
           el.layerDispenserExt.style.display = state.dispenserRevealed ? "block" : "none";
           showSelectedAnimal();
+          el.chamberWrap.classList.add("has-step4-labels");
+          el.step4LabelLeft.classList.remove("hidden");
+          el.step4LabelRight.classList.remove("hidden");
           el.chamberHitArea.style.display = "block";
           el.chamberHitArea.classList.add("chamber-clickable");
           el.nextBtn.classList.add("hidden");
@@ -2318,6 +2502,16 @@ el.stepTitle.textContent = "Exploration Phase";
         el.nextBtn.disabled = false;
       });
 
+      el.backBtn.addEventListener("click", function () {
+        if (state.step <= 1) return;
+        clearAllTimers();
+        state.isLocked = false;
+        el.layerShock.style.display = "none";
+        el.fallingPellet.style.display = "none";
+        state.step -= 1;
+        renderStep();
+      });
+
       el.nextBtn.addEventListener("click", function () {
         if (state.step === 1) {
           state.step = 2;
@@ -2344,7 +2538,24 @@ el.stepTitle.textContent = "Exploration Phase";
         if (!nextSched || nextSched === state.recorder.schedule) return;
         restartStep5Session(nextSched);
         hideFeedback();
-        showFeedback("Switched to " + SCHEDULES[nextSched].label + ". New cumulative record started at 0.", "reward");
+        showFeedback("Switched to " + getScheduleMeta(nextSched).label + ". New cumulative record started at 0.", "reward");
+      });
+
+      el.scheduleCustomInput.addEventListener("change", function () {
+        if (state.step !== 5) return;
+        const sched = state.recorder.schedule;
+        const cfg = SCHEDULE_CONFIG[sched];
+        if (!cfg || !cfg.customizable) return;
+
+        let val = parseInt(el.scheduleCustomInput.value, 10);
+        if (isNaN(val)) val = cfg.defaultVal;
+        val = Math.max(cfg.min, Math.min(cfg.max, val));
+
+        state.recorder.customValues[sched] = val;
+        el.scheduleCustomInput.value = String(val);
+        restartStep5Session(sched);
+        hideFeedback();
+        showFeedback("Updated to " + getScheduleMeta(sched).label + ". New cumulative record started at 0.", "reward");
       });
 
       el.recRestartBtn.addEventListener("click", function () {
@@ -2376,6 +2587,12 @@ el.stepTitle.textContent = "Exploration Phase";
         state.dispenserRevealed = false;
         state.recorder = {
           schedule: "FR1",
+          customValues: {
+            FR5: 5,
+            VR5: 5,
+            FI10: 10,
+            VI10: 10
+          },
           sessionStartMs: null,
           sessionEndMs: null,
           sessionEnded: false,
